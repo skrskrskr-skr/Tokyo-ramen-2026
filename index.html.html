@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>東京拉麵巡禮手帳｜2026.12.10–12.15</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Zen Maru Gothic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#FAF7F2',
+            card: '#FFFFFF',
+            matcha: '#4A6B5D',
+            matchaLight: '#EBF0ED',
+            broth: '#C85A32',
+            brothLight: '#F9ECE7',
+            ink: '#2C2C2C',
+            muted: '#7A756E',
+            borderWarm: '#E8E2D9',
+            goldAccent: '#B8860B'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            maru: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif']
+          },
+          boxShadow: {
+            'washi': '0 4px 16px -2px rgba(44, 44, 44, 0.05), 0 1px 4px -1px rgba(44, 44, 44, 0.03)',
+            'nav': '0 -4px 20px rgba(44, 44, 44, 0.06)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 日系和紙質感背景與手機App外殼 */
+    body {
+      background-color: #EFECE6;
+      color: #2C2C2C;
+      font-family: 'Noto Sans TC', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: #FAF7F2;
+      background-image: radial-gradient(#E8E2D9 0.75px, transparent 0.75px);
+      background-size: 16px 16px;
+      position: relative;
+      padding-bottom: 88px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 隱藏橫向捲軸但保持滑動流暢 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 日式印章效果 */
+    .jp-stamp {
+      border: 2px solid #C85A32;
+      color: #C85A32;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-weight: 700;
+      transform: rotate(-3deg);
+      display: inline-block;
+    }
+
+    /* 頁面切換動畫 */
+    .tab-pane {
+      animation: fadeSlideUp 0.24s ease-out;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 折疊抽屜過渡 */
+    .drawer-content {
+      transition: max-height 0.3s ease, opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell flex flex-col">
+  <!-- 頂部日系標題列 -->
+  <header class="sticky top-0 z-30 bg-washi/95 backdrop-blur-md border-b border-borderWarm px-4 pt-3 pb-2.5">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-broth text-white text-xs font-maru font-bold">麺</span>
+          <h1 class="font-maru font-bold text-lg tracking-wide text-ink">東京拉麵巡禮手帳</h1>
+        </div>
+        <p class="text-[11px] text-muted mt-0.5 tracking-wider">2026.12.10 (四) — 12.15 (二)｜9大名店制霸</p>
+      </div>
+      <div class="text-right">
+        <span class="inline-block bg-matchaLight text-matcha text-[11px] font-medium px-2.5 py-1 rounded-full border border-matcha/20">
+          ¥100 ≈ HK$<span id="headerRateDisplay">5.20</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區塊 -->
+  <main class="flex-1 px-3.5 pt-3">
+
+    <!-- ==================== 分頁 1：行程與地圖 ==================== -->
+    <section id="tab-itinerary" class="tab-pane">
+      <!-- 檢視模式切換與展開控制 -->
+      <div class="flex items-center justify-between mb-2.5">
+        <span class="text-xs font-medium text-muted flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-matcha" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+          點擊日期按鈕收納／展開當天行程
+        </span>
+        <div class="flex gap-1.5">
+          <button onclick="expandAllDays(true)" class="text-[11px] px-2 py-1 rounded-lg bg-white border border-borderWarm text-ink hover:bg-matchaLight transition">全部展開</button>
+          <button onclick="expandAllDays(false)" class="text-[11px] px-2 py-1 rounded-lg bg-white border border-borderWarm text-muted hover:bg-matchaLight transition">全部收納</button>
+        </div>
+      </div>
+
+      <!-- 每日快速定位藥丸按鈕列 -->
+      <div id="dayPillBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-2">
+        <!-- 由 JS 動態生成 10/12(四) 至 15/12(二) 按鈕 -->
+      </div>
+
+      <!-- 每日收納式行程容器 -->
+      <div id="itineraryAccordionContainer" class="space-y-3 pb-4">
+        <!-- 由 JS 動態渲染每日收納抽屜與卡片 -->
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：AA分帳記帳 ==================== -->
+    <section id="tab-expense" class="tab-pane hidden space-y-4 pb-6">
+      
+      <!-- 旅伴與匯率設定卡 -->
+      <div class="bg-card rounded-2xl p-3.5 border border-borderWarm shadow-washi">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="font-maru font-bold text-sm text-ink flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-matcha"></span>旅伴名單與雙幣匯率
+          </h2>
+          <button onclick="openAddMemberModal()" class="text-xs bg-matchaLight text-matcha font-medium px-2.5 py-1 rounded-full hover:bg-matcha hover:text-white transition">
+            + 新增旅伴
+          </button>
+        </div>
+
+        <!-- 旅伴標籤（點擊可改名） -->
+        <div id="memberTagsContainer" class="flex flex-wrap gap-1.5 mb-3">
+          <!-- JS 渲染 -->
+        </div>
+
+        <!-- 雙向匯率即時設定 -->
+        <div class="bg-washi rounded-xl p-2.5 border border-borderWarm flex items-center justify-between gap-2">
+          <div class="text-xs text-muted">
+            <span class="font-medium text-ink block">結算匯率設定</span>
+            <span>每 100 日圓 (JPY) 兌港幣</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-bold text-matcha">HK$</span>
+            <input type="number" id="expenseRateInput" step="0.01" min="0.1" value="5.20"
+              onchange="updateGlobalRate(this.value)"
+              class="w-20 text-right font-bold text-sm bg-white border border-borderWarm rounded-lg px-2 py-1 text-ink focus:outline-none focus:border-matcha" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 新增記帳表單卡 -->
+      <div class="bg-card rounded-2xl p-4 border border-borderWarm shadow-washi">
+        <h2 class="font-maru font-bold text-base text-ink mb-3 flex items-center justify-between">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-broth"></span>新增分帳項目
+          </span>
+          <span class="text-[11px] font-normal text-muted">支援多日累計與互扣</span>
+        </h2>
+
+        <div class="space-y-3">
+          <!-- 項目名稱與日期 -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="col-span-2">
+              <label class="block text-[11px] font-medium text-muted mb-1">項目命名</label>
+              <input type="text" id="expTitle" placeholder="例：ほたて日和晚餐 / JR車費"
+                class="w-full text-sm bg-washi border border-borderWarm rounded-xl px-3 py-2 focus:outline-none focus:border-matcha" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-muted mb-1">日期</label>
+              <select id="expDate" class="w-full text-xs bg-washi border border-borderWarm rounded-xl px-2 py-2.5 focus:outline-none focus:border-matcha">
+                <option value="10/12 (四)">10/12 (四)</option>
+                <option value="11/12 (五)" selected>11/12 (五)</option>
+                <option value="12/12 (六)">12/12 (六)</option>
+                <option value="13/12 (日)">13/12 (日)</option>
+                <option value="14/12 (一)">14/12 (一)</option>
+                <option value="15/12 (二)">15/12 (二)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 總金額、幣種、付款方式 -->
+          <div class="grid grid-cols-12 gap-2">
+            <div class="col-span-5">
+              <label class="block text-[11px] font-medium text-muted mb-1">總金額</label>
+              <input type="number" id="expAmount" placeholder="0" inputmode="decimal"
+                oninput="recalcSplitPreview()"
+                class="w-full text-sm font-bold bg-washi border border-borderWarm rounded-xl px-3 py-2 focus:outline-none focus:border-matcha" />
+            </div>
+            <div class="col-span-3">
+              <label class="block text-[11px] font-medium text-muted mb-1">幣種</label>
+              <select id="expCurrency" onchange="recalcSplitPreview()"
+                class="w-full text-xs font-bold bg-washi border border-borderWarm rounded-xl px-2 py-2.5 focus:outline-none focus:border-matcha">
+                <option value="JPY">JPY ¥</option>
+                <option value="HKD">HKD $</option>
+              </select>
+            </div>
+            <div class="col-span-4">
+              <label class="block text-[11px] font-medium text-muted mb-1">付款方式</label>
+              <select id="expMethod"
+                class="w-full text-xs bg-washi border border-borderWarm rounded-xl px-2 py-2.5 focus:outline-none focus:border-matcha">
+                <option value="現金">現金</option>
+                <option value="Suica/IC卡">Suica/IC卡</option>
+                <option value="信用卡">信用卡</option>
+                <option value="PayPay/電子支付">電子支付</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 誰負責付款 & 參與人數 -->
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-medium text-muted mb-1">誰負責先付款</label>
+              <select id="expPayer"
+                class="w-full text-xs font-bold bg-matchaLight text-matcha border border-matcha/30 rounded-xl px-2.5 py-2 focus:outline-none">
+                <!-- JS 動態填入旅伴 -->
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-muted mb-1">參與人數</label>
+              <div class="flex items-center bg-washi border border-borderWarm rounded-xl px-2.5 py-1.5 justify-between">
+                <span id="participantCountLabel" class="text-xs font-bold text-ink">2 人參與</span>
+                <button type="button" onclick="toggleAllParticipants()" class="text-[11px] text-matcha underline">全選/重設</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 參與者勾選列 -->
+          <div>
+            <label class="block text-[11px] font-medium text-muted mb-1">參與分攤旅伴（點擊切換參與）</label>
+            <div id="participantCheckboxes" class="flex flex-wrap gap-1.5">
+              <!-- JS 渲染可勾選旅伴 -->
+            </div>
+          </div>
+
+          <!-- 分帳模式切換：人均 vs 分開付 -->
+          <div>
+            <label class="block text-[11px] font-medium text-muted mb-1">分帳計算模式</label>
+            <div class="grid grid-cols-2 gap-1.5 bg-washi p-1 rounded-xl border border-borderWarm">
+              <button type="button" id="btnModeEqual" onclick="setSplitMode('equal')"
+                class="py-1.5 text-xs font-bold rounded-lg bg-matcha text-white shadow-sm transition">
+                人均計算 (整除)
+              </button>
+              <button type="button" id="btnModeCustom" onclick="setSplitMode('custom')"
+                class="py-1.5 text-xs font-bold rounded-lg text-muted hover:text-ink transition">
+                分開付 (按各自餐點)
+              </button>
+            </div>
+          </div>
+
+          <!-- 分帳明細預覽 / 自訂輸入區 -->
+          <div id="splitDetailBox" class="bg-washi/80 rounded-xl p-3 border border-borderWarm">
+            <!-- JS 動態生成人均整除結果或各人輸入欄 -->
+          </div>
+
+          <button type="button" onclick="addExpenseItem()"
+            class="w-full py-2.5 rounded-xl bg-broth text-white font-maru font-bold text-sm shadow-sm hover:opacity-95 active:scale-[0.99] transition">
+            ＋ 加入記帳清單
+          </button>
+        </div>
+      </div>
+
+      <!-- 統一結算與相互抵扣看板 -->
+      <div class="bg-card rounded-2xl p-4 border-2 border-matcha/30 shadow-washi">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="font-maru font-bold text-base text-matcha flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+            統一結算計算（未結清帳目）
+          </h2>
+          <span id="unsettledCountBadge" class="text-[11px] bg-brothLight text-broth font-bold px-2 py-0.5 rounded-full">0 筆待結</span>
+        </div>
+        <p class="text-[11px] text-muted mb-3">系統自動將多日代墊金額互扣抵銷，已標記「已結清」的項目不會重複計算。</p>
+
+        <!-- 誰應該付誰多少結果區 -->
+        <div id="settlementResultBox" class="space-y-2 mb-3">
+          <!-- JS 渲染結算指令 -->
+        </div>
+
+        <!-- 一鍵全部結清按鈕 -->
+        <button type="button" onclick="settleAllRemaining()"
+          class="w-full py-2 rounded-xl bg-matcha text-white font-bold text-xs shadow-sm hover:opacity-95 transition flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          一鍵全部結清並寫入結算紀錄
+        </button>
+      </div>
+
+      <!-- 多日記帳明細列表（含單項已結清按鈕） -->
+      <div>
+        <div class="flex items-center justify-between mb-2 px-1">
+          <h3 class="font-maru font-bold text-sm text-ink">記帳項目明細（點擊「已結清」可畫線排除）</h3>
+          <button onclick="loadSampleExpenses()" class="text-[11px] text-muted underline hover:text-broth">載入範例帳目</button>
+        </div>
+        <div id="expenseListContainer" class="space-y-2.5">
+          <!-- JS 渲染帳目卡片 -->
+        </div>
+      </div>
+
+      <!-- 最終帳單明細、歷史結清時間紀錄與匯出功能 -->
+      <div class="bg-card rounded-2xl p-4 border border-borderWarm shadow-washi">
+        <h2 class="font-maru font-bold text-base text-ink mb-1">最終帳單明細與結清紀錄</h2>
+        <p class="text-[11px] text-muted mb-3">保留每次結清的精確日期與時間，支援一鍵複製文字或生成日系收據圖片分享。</p>
+
+        <!-- 結清歷史紀錄時間軸 -->
+        <div id="settlementHistoryContainer" class="space-y-2 mb-4 max-h-52 overflow-y-auto">
+          <!-- JS 渲染結清紀錄 -->
+        </div>
+
+        <!-- 匯出按鈕群組 -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="exportStatementText()"
+            class="py-2.5 px-3 rounded-xl bg-washi border border-borderWarm text-ink font-bold text-xs hover:bg-matchaLight transition flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4 text-matcha" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+            複製文字明細
+          </button>
+          <button type="button" onclick="exportStatementImage()"
+            class="py-2.5 px-3 rounded-xl bg-ink text-white font-bold text-xs hover:opacity-90 transition flex items-center justify-center gap-1.5">
+            <svg class="w-4 h-4 text-brothLight" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            匯出帳單圖片
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 分頁 3：匯率計算器 ==================== -->
+    <section id="tab-converter" class="tab-pane hidden space-y-4 pb-6">
+      <div class="bg-card rounded-2xl p-4 border border-borderWarm shadow-washi">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-maru font-bold text-base text-ink">日圓 ↔ 港幣雙向換算器</h2>
+          <span class="text-[11px] bg-matchaLight text-matcha px-2 py-0.5 rounded-full font-medium">同步分帳匯率</span>
+        </div>
+
+        <!-- 匯率微調欄 -->
+        <div class="bg-washi rounded-xl p-3 border border-borderWarm mb-4 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-ink block">目前匯率基準</span>
+            <span class="text-[11px] text-muted">1 HKD ≈ <span id="convInverseRate">19.23</span> JPY</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs text-muted">¥100 = HK$</span>
+            <input type="number" id="calcRateInput" step="0.01" min="0.1" value="5.20"
+              onchange="updateGlobalRate(this.value)"
+              class="w-20 text-right font-bold text-sm bg-white border border-borderWarm rounded-lg px-2 py-1 text-matcha focus:outline-none focus:border-matcha" />
+          </div>
+        </div>
+
+        <!-- JPY 輸入框 -->
+        <div class="space-y-3">
+          <div class="bg-washi rounded-2xl p-3.5 border border-borderWarm focus-within:border-broth transition">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs font-bold text-broth flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 bg-broth text-white rounded text-[10px]">JPY</span> 日本円 (¥)
+              </span>
+              <button onclick="clearCalc()" class="text-[11px] text-muted hover:text-ink">清除</button>
+            </div>
+            <input type="number" id="calcJpyInput" inputmode="decimal" placeholder="輸入日圓金額，例如 1500"
+              oninput="convertFromJpy(this.value)"
+              class="w-full text-2xl font-maru font-bold bg-transparent text-ink focus:outline-none mt-1" />
+          </div>
+
+          <!-- 雙向箭頭裝飾 -->
+          <div class="flex justify-center -my-1.5 relative z-10">
+            <div class="w-8 h-8 rounded-full bg-white border border-borderWarm shadow-sm flex items-center justify-center text-matcha">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path></svg>
+            </div>
+          </div>
+
+          <!-- HKD 輸入框 -->
+          <div class="bg-washi rounded-2xl p-3.5 border border-borderWarm focus-within:border-matcha transition">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs font-bold text-matcha flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 bg-matcha text-white rounded text-[10px]">HKD</span> 港幣 ($)
+              </span>
+              <span class="text-[11px] text-muted">雙向即時換算</span>
+            </div>
+            <input type="number" id="calcHkdInput" inputmode="decimal" placeholder="輸入港幣金額，例如 100"
+              oninput="convertFromHkd(this.value)"
+              class="w-full text-2xl font-maru font-bold bg-transparent text-ink focus:outline-none mt-1" />
+          </div>
+        </div>
+
+        <!-- 常用拉麵／交通金額快捷鍵 -->
+        <div class="mt-4">
+          <span class="text-[11px] font-medium text-muted block mb-2">拉麵店常用面額一鍵代入（日圓）：</span>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="setQuickJpy(1000)" class="py-2 rounded-xl bg-washi border border-borderWarm text-xs font-bold text-ink hover:bg-brothLight hover:text-broth transition">¥1,000</button>
+            <button onclick="setQuickJpy(1400)" class="py-2 rounded-xl bg-washi border border-borderWarm text-xs font-bold text-ink hover:bg-brothLight hover:text-broth transition">¥1,400</button>
+            <button onclick="setQuickJpy(1800)" class="py-2 rounded-xl bg-washi border border-borderWarm text-xs font-bold text-ink hover:bg-brothLight hover:text-broth transition">¥1,800</button>
+            <button onclick="setQuickJpy(2500)" class="py-2 rounded-xl bg-washi border border-borderWarm text-xs font-bold text-ink hover:bg-brothLight hover:text-broth transition">¥2,500</button>
+            <button onclick="setQuickJpy(3000)" class="py-2 rounded-xl bg-washi border border-borderWarm text-xs font-bold text-ink hover:bg-brothLight hover:text-broth transition">¥3,000</button>
+            <button onclick="setQuickJpy(5000)" class="py-2 rounded-xl bg-washi border border-borderWarm text-xs font-bold text-ink hover:bg-brothLight hover:text-broth transition">¥5,000</button>
+            <button onclick="setQuickJpy(10000)" class="py-2 rounded-xl bg-washi border border-borderWarm text-xs font-bold text-ink hover:bg-brothLight hover:text-broth transition">¥10,000</button>
+            <button onclick="setQuickJpy(20000)" class="py-2 rounded-xl bg-washi border border-borderWarm text-xs font-bold text-ink hover:bg-brothLight hover:text-broth transition">¥20,000</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 實用拉麵支付小貼士 -->
+      <div class="bg-card rounded-2xl p-4 border border-borderWarm shadow-washi space-y-2">
+        <h3 class="font-maru font-bold text-sm text-ink">行程支付與食券機備忘</h3>
+        <ul class="text-xs text-muted space-y-1.5 leading-relaxed">
+          <li class="flex items-start gap-2">
+            <span class="text-broth font-bold">●</span>
+            <span><strong class="text-ink">全無現金店：</strong>「松尾製麦」不收現金，請提前儲值 Suica/PASMO 或準備信用卡。</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-matcha font-bold">●</span>
+            <span><strong class="text-ink">舊鈔與千圓鈔：</strong>「煮干中華ソバ イチカワ」、「らーめん3000」等名店食券機多只收 ¥1,000 紙幣，建議預先兌換足夠千圓鈔。</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底部手機 App 導航列 -->
+  <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white/95 backdrop-blur-md border-t border-borderWarm shadow-nav z-40 px-2 py-1.5">
+    <div class="grid grid-cols-3 gap-1">
+      <button onclick="switchMainTab('itinerary')" id="nav-itinerary"
+        class="flex flex-col items-center justify-center py-1.5 rounded-xl text-matcha bg-matchaLight/70 font-bold transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+        <span class="text-[11px]">行程與地圖</span>
+      </button>
+
+      <button onclick="switchMainTab('expense')" id="nav-expense"
+        class="flex flex-col items-center justify-center py-1.5 rounded-xl text-muted hover:text-ink transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+        <span class="text-[11px]">AA分帳記帳</span>
+      </button>
+
+      <button onclick="switchMainTab('converter')" id="nav-converter"
+        class="flex flex-col items-center justify-center py-1.5 rounded-xl text-muted hover:text-ink transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <span class="text-[11px]">匯率計算器</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- 自訂 Modal：新增／編輯旅伴名稱 -->
+<div id="memberModal" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+  <div class="bg-card w-full max-w-xs rounded-2xl p-4 border border-borderWarm shadow-xl">
+    <h3 id="memberModalTitle" class="font-maru font-bold text-base text-ink mb-2">新增旅伴</h3>
+    <input type="text" id="memberModalInput" placeholder="輸入旅伴名字（例如：阿明）"
+      class="w-full text-sm bg-washi border border-borderWarm rounded-xl px-3 py-2 mb-3 focus:outline-none focus:border-matcha" />
+    <div class="flex justify-end gap-2">
+      <button onclick="closeMemberModal()" class="px-3 py-1.5 rounded-xl text-xs text-muted hover:bg-washi">取消</button>
+      <button onclick="saveMemberModal()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-matcha text-white">確定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 圖片匯出預覽 Modal -->
+<div id="imagePreviewModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+  <div class="bg-card w-full max-w-sm rounded-2xl p-4 border border-borderWarm shadow-2xl flex flex-col max-h-[90vh]">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="font-maru font-bold text-sm text-ink">日系帳單明細圖片已生成</h3>
+      <button onclick="closeImageModal()" class="text-muted hover:text-ink text-lg leading-none">&times;</button>
+    </div>
+    <p class="text-[11px] text-muted mb-2">手機用戶可直接長按圖片儲存，或點擊下方按鈕下載 PNG。</p>
+    <div class="overflow-y-auto flex-1 border border-borderWarm rounded-xl bg-washi p-1 mb-3">
+      <img id="generatedReceiptImg" src="" alt="帳單明細圖片" class="w-full h-auto rounded-lg" />
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <button onclick="closeImageModal()" class="py-2 rounded-xl bg-washi text-xs font-bold text-muted">關閉</button>
+      <a id="downloadReceiptLink" href="#" download="Tokyo_Ramen_Bill.png"
+        class="py-2 rounded-xl bg-broth text-white text-xs font-bold text-center">下載 PNG 圖片</a>
+    </div>
+  </div>
+</div>
+
+<!-- Toast 提示訊息 -->
+<div id="toastMsg" class="fixed top-16 left-1/2 -translate-x-1/2 bg-ink/90 text-white text-xs px-4 py-2 rounded-full shadow-lg z-50 opacity-0 pointer-events-none transition-opacity duration-200">
+  已複製到剪貼簿
+</div>
+
+<script>
+  /* ==========================================================================
+     1. 2026.12.10 – 12.15 東京與近郊拉麵行程資料庫（含精確出口與 Google Map 連結）
+     ========================================================================== */
+  const ITINERARY_DATA = [
+    {
+      dayId: 'day-10',
+      dateLabel: '10/12 (四)',
+      theme: '抵達東京・淺草橋下町夜',
+      hotel: '東橫INN 東京秋葉淺草橋站東口',
+      expanded: true,
+      events: [
+        {
+          time: '去程航班',
+          tag: '航班',
+          tagColor: 'bg-sky-100 text-sky-800 border-sky-200',
+          title: 'HK Express UO622 (HKG → HND)',
+          subtitle: '香港赤鱲角 → 東京羽田機場第3航廈',
+          xHandle: '',
+          note: '入境後領取行李，準備 Suica / IC 卡搭乘京急線直通都營淺草線前往市區。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Haneda+Airport+Terminal+3',
+          transit: '【機場出市區交通】羽田機場第3航廈站 → 搭乘「京急機場線快特（直通都營淺草線往印旛日本醫大／成田方向）」→ 直達「淺草橋駅」，請由【A3 出口（設有電梯，推大行李首選）】或【A4 出口】出站，出站後沿江戶通步行約 3 分鐘即達酒店。'
+        },
+        {
+          time: '晚上 Check-in',
+          tag: '酒店',
+          tagColor: 'bg-amber-100 text-amber-800 border-amber-200',
+          title: '東橫INN 東京秋葉淺草橋站東口',
+          subtitle: '入住 1 晚（10/12 – 11/12）',
+          xHandle: '',
+          note: '位置極佳，翌朝退房寄存行李後前往本鄉三丁目及秋葉原僅需數分鐘車程。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Toyoko+Inn+Tokyo+Akiba+Asakusabashi-eki+Higashi-guchi',
+          transit: '【周邊備忘】酒店附近有多間便利店可先兌換 ¥1,000 紙幣，為明日拉麵食券機作準備。'
+        }
+      ]
+    },
+    {
+      dayId: 'day-11',
+      dateLabel: '11/12 (五)',
+      theme: '本鄉三丁目 × 秋葉原雙名店制霸',
+      hotel: '東橫INN 東京新宿歌舞伎町',
+      expanded: false,
+      events: [
+        {
+          time: '11:00 已預約',
+          tag: '拉麵已預約',
+          tagColor: 'bg-brothLight text-broth border-broth/30',
+          title: '麺屋 鈴春',
+          subtitle: '本鄉三丁目｜醬油・鹽味・沾麵名店',
+          xHandle: '@menyasuzuharu',
+          note: '【已預約 11:00】建議 10:50 前抵達報到。注意週五無晚市，午市預約成功可輕鬆避開長龍。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Menya+Suzuharu+Bunkyo+Tokyo',
+          transit: '【淺草橋 → 本鄉三丁目】朝早退房並於酒店寄存行李 → 由「淺草橋駅」【A1 出口】入站搭 JR 總武線至「御茶ノ水駅」，轉乘東京メトロ丸ノ内線至「本郷三丁目駅」，由【2 號出口（丸ノ内線）】或【4 號出口（大江戶線）】出站，步行約 4 分鐘。'
+        },
+        {
+          time: '15:15 記帳 / 17:30 食',
+          tag: '拉麵記帳',
+          tagColor: 'bg-matchaLight text-matcha border-matcha/30',
+          title: 'Tokyo Style Noodle ほたて日和',
+          subtitle: '秋葉原｜帆立貝昆布水沾麵',
+          xHandle: '@hotatebiyori',
+          note: '全現場記帳制！晚市約 16:00 開始登記，建議 15:15 到店門口排記帳並選擇 17:30/18:10 時段，中間可逛秋葉原。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Tokyo+Style+Noodle+Hotate+Biyori+Akihabara',
+          transit: '【本鄉三丁目 → 秋葉原】由本鄉三丁目步行約 15–20 分鐘（或搭丸ノ内線至淡路町步行）往秋葉原。店舖位於 JR「秋葉原駅」【昭和通口（昭和通り口）】出站過馬路步行約 3 分鐘。'
+        },
+        {
+          time: '晚餐後轉酒店',
+          tag: '酒店',
+          tagColor: 'bg-amber-100 text-amber-800 border-amber-200',
+          title: '東橫INN 東京新宿歌舞伎町',
+          subtitle: '入住 2 晚（11/12 – 13/12）',
+          xHandle: '',
+          note: '便利翌日朝早出發往靜岡網代及調布柴崎。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Toyoko+Inn+Tokyo+Shinjuku+Kabukicho',
+          transit: '【秋葉原 → 淺草橋取行李 → 新宿】步行返淺草橋東橫INN 取回行李 → 由「淺草橋駅」【東口】搭 JR 總武線直達「新宿駅」，由【東口（歌舞伎町方向）】出站，沿靖國通步行約 8 分鐘抵達酒店。'
+        }
+      ]
+    },
+    {
+      dayId: 'day-12',
+      dateLabel: '12/12 (六)',
+      theme: '靜岡網代海景遠征 × 調布手打麵',
+      hotel: '東橫INN 東京新宿歌舞伎町',
+      expanded: false,
+      events: [
+        {
+          time: '11:00 已預約',
+          tag: '拉麵已預約',
+          tagColor: 'bg-brothLight text-broth border-broth/30',
+          title: '中華そば うお静',
+          subtitle: '靜岡・熱海網代｜鮮魚系清湯名店',
+          xHandle: '@uoshizu_ramen',
+          note: '【已預約 11:00】建議 10:45 前抵達。JR 伊東線班次約 30–40 分鐘一班，請準時於 08:30 左右由新宿出發。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=中華そば+うお静+熱海市網代',
+          transit: '【新宿 → 網代】新宿駅【南口／新南口】入站搭 JR 山手線至「品川駅」轉東海道新幹線至「熱海駅」，再轉乘 JR 伊東線至「網代駅」，由【唯一改札口（正面出口）】出站，沿國道 135 號步行約 6 分鐘。'
+        },
+        {
+          time: '17:15 排隊 / 18:00 開',
+          tag: '拉麵排隊',
+          tagColor: 'bg-stone-100 text-stone-800 border-stone-300',
+          title: '手打麺祭 かめ囲',
+          subtitle: '調布・柴崎｜極粗手打麵名店',
+          xHandle: '@mensaikamei',
+          note: '出發前必查 X 確認晚市正常營業（偶爾只開午市）。建議 17:15 前抵達排頭輪。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=手打麺祭+かめ囲+調布市',
+          transit: '【網代 → 新宿 → 柴崎】由網代駅搭伊東線返熱海轉新幹線／東海道線回「新宿駅」，於【京王線西口／百貨店口】轉乘京王線（各停／快速）至「柴崎駅」，由【北口出口】出站步行約 2 分鐘。'
+        }
+      ]
+    },
+    {
+      dayId: 'day-13',
+      dateLabel: '13/12 (日)',
+      theme: '駒込朝ラー × 祖師ヶ谷大蔵無現金名店',
+      hotel: 'Premier池袋天然温泉 (ドーミーイン池袋)',
+      expanded: false,
+      events: [
+        {
+          time: '08:30 排隊 / 09:00 開',
+          tag: '拉麵排隊',
+          tagColor: 'bg-stone-100 text-stone-800 border-stone-300',
+          title: 'らーめん3000',
+          subtitle: '駒込｜週日早晨朝ラー',
+          xHandle: '@ramen_3000',
+          note: '店主一人作業，朝早出門前必看 X 確認無臨休。09:00 開門，建議 08:30 到場食頭輪。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=らーめん3000+駒込',
+          transit: '【新宿 → 駒込】朝早退房並將行李寄存在新宿東橫INN → 新宿駅【東口】搭 JR 山手線（外回り）直達「駒込駅」，由【北口出口】出站步行約 4 分鐘。'
+        },
+        {
+          time: '12:30 – 13:30 午餐',
+          tag: '拉麵排隊',
+          tagColor: 'bg-brothLight text-broth border-broth/30',
+          title: '松尾製麦',
+          subtitle: '世田谷・祖師ヶ谷大蔵｜自家製麵',
+          xHandle: '@matsuoseibaku',
+          note: '【重要伏位：完全無現金支付 Cashless Only】店內不收現金，只支援交通卡、信用卡或指定電子支付！只開午市 11:00–15:00。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=松尾製麦+祖師ヶ谷大蔵',
+          transit: '【駒込 → 新宿 → 祖師ヶ谷大蔵】搭山手線返「新宿駅」【西口／南口】轉乘小田急小田原線（各停／準急）至「祖師ヶ谷大蔵駅」，由【北口出口（ウルトラマン商店街方向）】出站步行約 2 分鐘。'
+        },
+        {
+          time: '下午轉酒店',
+          tag: '酒店',
+          tagColor: 'bg-amber-100 text-amber-800 border-amber-200',
+          title: 'Premier池袋天然温泉 (Dormy Inn)',
+          subtitle: '入住 2 晚（13/12 – 15/12）',
+          xHandle: '',
+          note: '頂樓設有天然温泉大浴場及免費夜鳴拉麵，連日排隊後最佳回血基地。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Dormy+Inn+Ikebukuro+Natural+Hot+Spring',
+          transit: '【祖師ヶ谷大蔵 → 新宿取行李 → 池袋】返新宿東橫INN 拎行李 → 新宿駅搭 JR 山手線至「池袋駅」，由【東口（35 號出口最近，有電梯可利用東口地下通道）】出站步行約 4 分鐘。'
+        }
+      ]
+    },
+    {
+      dayId: 'day-14',
+      dateLabel: '14/12 (一)',
+      theme: '筑波煮干王者 × 千葉TRY新店大賞',
+      hotel: 'Premier池袋天然温泉 (ドーミーイン池袋)',
+      expanded: false,
+      events: [
+        {
+          time: '10:45 排隊 / 11:30 開',
+          tag: '拉麵排隊',
+          tagColor: 'bg-stone-100 text-stone-800 border-stone-300',
+          title: '煮干中華ソバ イチカワ',
+          subtitle: '茨城・筑波｜極濃煮干傳奇',
+          xHandle: '@ikou246',
+          note: '不定休極多且只賣約 80 碗！朝早 08:00 前必查 @ikou246 確認營業先好搭 TX 線出發。食完必加點和え玉。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=煮干中華ソバ+イチカワ+つくば市',
+          transit: '【池袋 → 秋葉原 → 筑波】池袋駅【東口】搭 JR 山手線至「秋葉原駅」【中央改札口／A1 出口】轉乘筑波快線（TX）至終點「つくば駅」，由【A3 出口（巴士總站）】轉乘關東鐵道巴士至「天久保二丁目」站落車步行約 3 分鐘。'
+        },
+        {
+          time: '17:15 排隊 / 18:00 開',
+          tag: '拉麵排隊',
+          tagColor: 'bg-matchaLight text-matcha border-matcha/30',
+          title: '手作りラーメンの店 Rustic Noodles',
+          subtitle: '千葉・野田愛宕｜第27屆 TRY 新店大賞',
+          xHandle: '@Takasi_ra_men',
+          note: 'Google Map 誤標暫停營業，實際正常營業！註：週一通常定休，如當日 X 公告休息，可改去埼玉北浦和食「らーめん かねかつ」或返池袋浸温泉。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=手作りラーメンの店+Rustic+Noodles+野田市',
+          transit: '【筑波 → 流山おおたかの森 → 愛宕】由つくば駅搭 TX 線至「流山おおたかの森駅」，轉乘東武アーバンパークライン（野田線）至「愛宕駅」，由【西口出口】出站步行約 5 分鐘。'
+        }
+      ]
+    },
+    {
+      dayId: 'day-15',
+      dateLabel: '15/12 (二)',
+      theme: '北浦和手打壓軸 × 滿載歸港',
+      hotel: '回程返港 (UO693)',
+      expanded: false,
+      events: [
+        {
+          time: '09:30 排隊 / 10:00 開',
+          tag: '拉麵排隊',
+          tagColor: 'bg-brothLight text-broth border-broth/30',
+          title: 'らーめん かねかつ',
+          subtitle: '埼玉・北浦和｜手打極太麵名店',
+          xHandle: '@yourmonky',
+          note: '店主已宣佈 2027 年春將搬遷至福島縣，把握機會朝聖！10:00 正式營業，建議 09:30 前到。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=らーめん+かねかつ+北浦和',
+          transit: '【池袋 → 北浦和】朝早退房寄存行李於 Premier池袋天然温泉 → 池袋駅搭 JR 湘南新宿線至「浦和駅」，轉乘京濱東北線 1 個站至「北浦和駅」，由【東口出口】出站步行約 4 分鐘。'
+        },
+        {
+          time: '回程航班',
+          tag: '航班',
+          tagColor: 'bg-sky-100 text-sky-800 border-sky-200',
+          title: 'HK Express UO693 (NRT → HKG)',
+          subtitle: '東京成田機場 → 香港赤鱲角',
+          xHandle: '',
+          note: '預留充足時間返池袋領取行李及前往成田機場辦理登機與免稅購物。',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Narita+International+Airport',
+          transit: '【北浦和 → 池袋取行李 → 成田機場】北浦和駅搭京濱東北線／湘南新宿線返池袋酒店拎行李 → 池袋駅搭 JR 山手線至「日暮里駅」轉乘京成 Skyliner（約 36 分鐘直達，最快最穩陣）或於池袋直接乘 N\'EX 前往成田機場。'
+        }
+      ]
+    }
+  ];
+
+  /* ==========================================================================
+     2. 狀態管理與 LocalStorage 持久化
+     ========================================================================== */
+  const STORAGE_KEY = 'tokyo_ramen_app_v1';
+
+  let appState = {
+    rateJpyToHkd100: 5.20, // 100 JPY = 5.20 HKD
+    members: ['Fung', '旅伴B'],
+    expenses: [],
+    settlementHistory: [],
+    dayExpandedState: {
+      'day-10': true,
+      'day-11': false,
+      'day-12': false,
+      'day-13': false,
+      'day-14': false,
+      'day-15': false
+    }
+  };
+
+  let currentSplitMode = 'equal'; // 'equal' | 'custom'
+  let selectedParticipants = [];
+  let editingMemberIndex = null;
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        appState = { ...appState, ...parsed };
+      }
+    } catch (e) {
+      console.error('讀取儲存資料失敗:', e);
+    }
+    selectedParticipants = [...appState.members];
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    } catch (e) {
+      console.error('儲存資料失敗:', e);
+    }
+  }
+
+  /* ==========================================================================
+     3. 行程與地圖模組渲染
+     ========================================================================== */
+  function renderItinerary() {
+    const pillBar = document.getElementById('dayPillBar');
+    const container = document.getElementById('itineraryAccordionContainer');
+
+    pillBar.innerHTML = '';
+    container.innerHTML = '';
+
+    ITINERARY_DATA.forEach((day) => {
+      const isExpanded = !!appState.dayExpandedState[day.dayId];
+
+      // 1. 頂部日期按鈕
+      const pill = document.createElement('button');
+      pill.className = `shrink-0 px-3 py-1.5 rounded-full text-xs font-maru font-bold border transition ${
+        isExpanded
+          ? 'bg-matcha text-white border-matcha shadow-xs'
+          : 'bg-white text-ink border-borderWarm hover:bg-matchaLight'
+      }`;
+      pill.textContent = day.dateLabel;
+      pill.onclick = () => toggleDayDrawer(day.dayId, true);
+      pillBar.appendChild(pill);
+
+      // 2. 每日收納抽屜卡片
+      const dayWrapper = document.createElement('div');
+      dayWrapper.id = `wrapper-${day.dayId}`;
+      dayWrapper.className = 'bg-card rounded-2xl border border-borderWarm shadow-washi overflow-hidden';
+
+      const headerBtn = document.createElement('button');
+      headerBtn.type = 'button';
+      headerBtn.onclick = () => toggleDayDrawer(day.dayId);
+      headerBtn.className = `w-full px-4 py-3 flex items-center justify-between text-left transition ${
+        isExpanded ? 'bg-matchaLight/50 border-b border-borderWarm' : 'bg-white hover:bg-washi'
+      }`;
+
+      headerBtn.innerHTML = `
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-maru font-bold text-sm text-matcha">${day.dateLabel}</span>
+            <span class="text-xs font-bold text-ink">${day.theme}</span>
+          </div>
+          <p class="text-[11px] text-muted mt-0.5">宿：${day.hotel}｜共 ${day.events.length} 個行程</p>
+        </div>
+        <div class="w-7 h-7 rounded-full bg-washi border border-borderWarm flex items-center justify-center text-ink shrink-0">
+          <svg class="w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </div>
+      `;
+
+      const bodyDiv = document.createElement('div');
+      bodyDiv.className = isExpanded ? 'p-3.5 space-y-3.5 bg-washi/40' : 'hidden';
+
+      day.events.forEach((ev, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-xl p-3.5 border border-borderWarm shadow-xs space-y-2.5';
+
+        const xBadgeHtml = ev.xHandle
+          ? `<a href="https://x.com/${ev.xHandle.replace('@', '')}" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 text-[11px] font-medium bg-stone-900 text-white px-2 py-0.5 rounded-full hover:opacity-80">
+               <span>𝕏</span><span>${ev.xHandle}</span>
+             </a>`
+          : '';
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md border ${ev.tagColor}">${ev.tag}</span>
+              <span class="text-xs font-bold text-broth">${ev.time}</span>
+            </div>
+            ${xBadgeHtml}
+          </div>
+
+          <div>
+            <h3 class="font-maru font-bold text-base text-ink leading-snug">${ev.title}</h3>
+            <p class="text-xs text-muted mt-0.5">${ev.subtitle}</p>
+          </div>
+
+          <div class="bg-washi rounded-lg p-2.5 text-xs text-ink leading-relaxed border border-borderWarm/70">
+            ${ev.note}
+          </div>
+
+          <!-- 精確出口交通說明區塊 -->
+          <div class="bg-matchaLight/60 rounded-lg p-2.5 border border-matcha/20">
+            <div class="flex items-center gap-1 text-[11px] font-bold text-matcha mb-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <span>轉乘與精確出口指引</span>
+            </div>
+            <p class="text-xs text-ink leading-relaxed">${ev.transit}</p>
+          </div>
+
+          <!-- Google Map 導航按鈕 -->
+          <div class="pt-0.5">
+            <a href="${ev.mapUrl}" target="_blank" rel="noopener noreferrer"
+              class="w-full py-2 px-3 rounded-xl bg-matcha text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-xs hover:opacity-95 active:scale-[0.99] transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              Google Map 導航
+            </a>
+          </div>
+        `;
+
+        bodyDiv.appendChild(card);
+      });
+
+      dayWrapper.appendChild(headerBtn);
+      dayWrapper.appendChild(bodyDiv);
+      container.appendChild(dayWrapper);
+    });
+  }
+
+  function toggleDayDrawer(dayId, forceExpandAndScroll = false) {
+    if (forceExpandAndScroll) {
+      appState.dayExpandedState[dayId] = true;
+    } else {
+      appState.dayExpandedState[dayId] = !appState.dayExpandedState[dayId];
+    }
+    saveState();
+    renderItinerary();
+
+    if (forceExpandAndScroll) {
+      const el = document.getElementById(`wrapper-${dayId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  function expandAllDays(expand) {
+    ITINERARY_DATA.forEach((d) => {
+      appState.dayExpandedState[d.dayId] = expand;
+    });
+    saveState();
+    renderItinerary();
+  }
+
+  /* ==========================================================================
+     4. 匯率換算與雙幣顯示輔助函數
+     ========================================================================== */
+  function jpyToHkd(jpy) {
+    return (jpy * appState.rateJpyToHkd100) / 100;
+  }
+
+  function hkdToJpy(hkd) {
+    return (hkd * 100) / appState.rateJpyToHkd100;
+  }
+
+  function formatDualFromJpy(jpyVal) {
+    const jpyRound = Math.round(jpyVal);
+    const hkdVal = jpyToHkd(jpyRound).toFixed(1);
+    return `¥${jpyRound.toLocaleString()} (約 HK$${hkdVal})`;
+  }
+
+  function updateGlobalRate(newRate) {
+    const val = parseFloat(newRate);
+    if (isNaN(val) || val <= 0) return;
+    appState.rateJpyToHkd100 = val;
+    saveState();
+
+    document.getElementById('headerRateDisplay').textContent = val.toFixed(2);
+    document.getElementById('expenseRateInput').value = val.toFixed(2);
+    document.getElementById('calcRateInput').value = val.toFixed(2);
+    document.getElementById('convInverseRate').textContent = (100 / val).toFixed(2);
+
+    // 同步更新計算器與分帳列表
+    const jpyVal = document.getElementById('calcJpyInput').value;
+    if (jpyVal) convertFromJpy(jpyVal);
+
+    renderExpenseSection();
+  }
+
+  function convertFromJpy(val) {
+    const num = parseFloat(val);
+    const hkdInput = document.getElementById('calcHkdInput');
+    if (isNaN(num)) {
+      hkdInput.value = '';
+      return;
+    }
+    hkdInput.value = jpyToHkd(num).toFixed(2);
+  }
+
+  function convertFromHkd(val) {
+    const num = parseFloat(val);
+    const jpyInput = document.getElementById('calcJpyInput');
+    if (isNaN(num)) {
+      jpyInput.value = '';
+      return;
+    }
+    jpyInput.value = Math.round(hkdToJpy(num));
+  }
+
+  function setQuickJpy(amount) {
+    const jpyInput = document.getElementById('calcJpyInput');
+    jpyInput.value = amount;
+    convertFromJpy(amount);
+  }
+
+  function clearCalc() {
+    document.getElementById('calcJpyInput').value = '';
+    document.getElementById('calcHkdInput').value = '';
+  }
+
+  /* ==========================================================================
+     5. 旅伴管理與 AA 分帳記帳核心引擎
+     ========================================================================== */
+  function openAddMemberModal() {
+    editingMemberIndex = null;
+    document.getElementById('memberModalTitle').textContent = '新增旅伴';
+    document.getElementById('memberModalInput').value = '';
+    document.getElementById('memberModal').classList.remove('hidden');
+    document.getElementById('memberModal').classList.add('flex');
+  }
+
+  function openRenameMemberModal(idx) {
+    editingMemberIndex = idx;
+    document.getElementById('memberModalTitle').textContent = `修改「${appState.members[idx]}」的名字`;
+    document.getElementById('memberModalInput').value = appState.members[idx];
+    document.getElementById('memberModal').classList.remove('hidden');
+    document.getElementById('memberModal').classList.add('flex');
+  }
+
+  function closeMemberModal() {
+    document.getElementById('memberModal').classList.add('hidden');
+    document.getElementById('memberModal').classList.remove('flex');
+  }
+
+  function saveMemberModal() {
+    const name = document.getElementById('memberModalInput').value.trim();
+    if (!name) return;
+
+    if (editingMemberIndex !== null) {
+      const oldName = appState.members[editingMemberIndex];
+      if (oldName !== name && appState.members.includes(name)) {
+        showToast('名字已存在，請輸入其他名字');
+        return;
+      }
+      appState.members[editingMemberIndex] = name;
+      // 同步更新歷史帳目中的人名
+      appState.expenses.forEach((exp) => {
+        if (exp.payer === oldName) exp.payer = name;
+        if (exp.shares[oldName] !== undefined) {
+          exp.shares[name] = exp.shares[oldName];
+          delete exp.shares[oldName];
+        }
+      });
+      selectedParticipants = selectedParticipants.map((p) => (p === oldName ? name : p));
+    } else {
+      if (appState.members.includes(name)) {
+        showToast('旅伴名字重複');
+        return;
+      }
+      appState.members.push(name);
+      selectedParticipants.push(name);
+    }
+
+    saveState();
+    closeMemberModal();
+    renderExpenseSection();
+    showToast('旅伴名單已更新');
+  }
+
+  function toggleParticipantSelection(name) {
+    if (selectedParticipants.includes(name)) {
+      if (selectedParticipants.length <= 1) {
+        showToast('最少需要保留 1 位參與者');
+        return;
+      }
+      selectedParticipants = selectedParticipants.filter((p) => p !== name);
+    } else {
+      selectedParticipants.push(name);
+    }
+    renderParticipantsUI();
+    recalcSplitPreview();
+  }
+
+  function toggleAllParticipants() {
+    selectedParticipants = [...appState.members];
+    renderParticipantsUI();
+    recalcSplitPreview();
+  }
+
+  function setSplitMode(mode) {
+    currentSplitMode = mode;
+    const btnEq = document.getElementById('btnModeEqual');
+    const btnCu = document.getElementById('btnModeCustom');
+
+    if (mode === 'equal') {
+      btnEq.className = 'py-1.5 text-xs font-bold rounded-lg bg-matcha text-white shadow-sm transition';
+      btnCu.className = 'py-1.5 text-xs font-bold rounded-lg text-muted hover:text-ink transition';
+    } else {
+      btnCu.className = 'py-1.5 text-xs font-bold rounded-lg bg-broth text-white shadow-sm transition';
+      btnEq.className = 'py-1.5 text-xs font-bold rounded-lg text-muted hover:text-ink transition';
+    }
+    recalcSplitPreview();
+  }
+
+  function renderParticipantsUI() {
+    // 1. 旅伴標籤（可點擊改名）
+    const tagsBox = document.getElementById('memberTagsContainer');
+    tagsBox.innerHTML = appState.members
+      .map(
+        (m, idx) => `
+        <button type="button" onclick="openRenameMemberModal(${idx})"
+          class="inline-flex items-center gap-1 text-xs font-medium bg-washi border border-borderWarm px-2.5 py-1 rounded-full text-ink hover:border-matcha transition">
+          <span>${m}</span>
+          <svg class="w-3 h-3 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+        </button>`
+      )
+      .join('');
+
+    // 2. 誰負責先付款下拉選單
+    const payerSelect = document.getElementById('expPayer');
+    const prevPayer = payerSelect.value;
+    payerSelect.innerHTML = appState.members
+      .map((m) => `<option value="${m}" ${m === prevPayer ? 'selected' : ''}>${m} 付款</option>`)
+      .join('');
+
+    // 3. 參與分攤勾選列
+    const checkContainer = document.getElementById('participantCheckboxes');
+    checkContainer.innerHTML = appState.members
+      .map((m) => {
+        const active = selectedParticipants.includes(m);
+        return `
+          <button type="button" onclick="toggleParticipantSelection('${m}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+              active
+                ? 'bg-matcha text-white border-matcha'
+                : 'bg-washi text-muted border-borderWarm'
+            }">
+            ${active ? '✓ ' : ''}${m}
+          </button>`;
+      })
+      .join('');
+
+    document.getElementById('participantCountLabel').textContent = `${selectedParticipants.length} 人參與`;
+  }
+
+  function recalcSplitPreview() {
+    const box = document.getElementById('splitDetailBox');
+    const total = parseFloat(document.getElementById('expAmount').value) || 0;
+    const currency = document.getElementById('expCurrency').value;
+    const symbol = currency === 'JPY' ? '¥' : 'HK$';
+
+    if (currentSplitMode === 'equal') {
+      const count = selectedParticipants.length;
+      if (total <= 0) {
+        box.innerHTML = `<p class="text-xs text-muted text-center">輸入總金額後，系統將按 ${count} 人整除計算每人應付金額。</p>`;
+        return;
+      }
+
+      // 整數均分計算（若有餘數自動由首位或精確分配確保總和一致）
+      const baseInt = Math.floor(total / count);
+      const remainder = Math.round(total - baseInt * count);
+
+      const rows = selectedParticipants
+        .map((person, idx) => {
+          const share = idx === 0 ? baseInt + remainder : baseInt;
+          return `
+            <div class="flex justify-between items-center text-xs py-1 border-b border-borderWarm/50 last:border-none">
+              <span class="font-medium text-ink">${person}</span>
+              <span class="font-bold text-matcha">${symbol}${share.toLocaleString()}</span>
+            </div>`;
+        })
+        .join('');
+
+      box.innerHTML = `
+        <div class="text-[11px] font-bold text-muted mb-1">人均整除明細（共 ${count} 人）：</div>
+        ${rows}
+      `;
+    } else {
+      // 分開付：顯示每個參與者的人名與金額輸入框
+      const inputsHtml = selectedParticipants
+        .map(
+          (person) => `
+          <div class="flex items-center justify-between gap-2 py-1">
+            <label class="text-xs font-bold text-ink w-24 truncate">${person}</label>
+            <div class="flex items-center gap-1 flex-1 justify-end">
+              <span class="text-xs text-muted">${symbol}</span>
+              <input type="number" data-custom-person="${person}" inputmode="decimal" placeholder="0"
+                oninput="updateCustomSplitRemainder()"
+                class="custom-split-input w-28 text-right text-xs font-bold bg-white border border-borderWarm rounded-lg px-2 py-1.5 focus:outline-none focus:border-broth" />
+            </div>
+          </div>`
+        )
+        .join('');
+
+      box.innerHTML = `
+        <div class="flex justify-between items-center text-[11px] mb-1.5">
+          <span class="font-bold text-broth">輸入各人餐點應付款項：</span>
+          <span id="customRemainderBadge" class="font-bold text-muted">剩餘未分配：${symbol}${total}</span>
+        </div>
+        ${inputsHtml}
+      `;
+    }
+  }
+
+  function updateCustomSplitRemainder() {
+    const total = parseFloat(document.getElementById('expAmount').value) || 0;
+    const currency = document.getElementById('expCurrency').value;
+    const symbol = currency === 'JPY' ? '¥' : 'HK$';
+
+    let sum = 0;
+    document.querySelectorAll('.custom-split-input').forEach((inp) => {
+      sum += parseFloat(inp.value) || 0;
+    });
+
+    const diff = Math.round((total - sum) * 100) / 100;
+    const badge = document.getElementById('customRemainderBadge');
+    if (!badge) return;
+
+    if (Math.abs(diff) < 0.01) {
+      badge.textContent = '✓ 金額已完全分配';
+      badge.className = 'font-bold text-matcha';
+    } else if (diff > 0) {
+      badge.textContent = `尚餘未分配：${symbol}${diff}`;
+      badge.className = 'font-bold text-broth';
+    } else {
+      badge.textContent = `超出總額：${symbol}${Math.abs(diff)}`;
+      badge.className = 'font-bold text-red-600';
+    }
+  }
+
+  function addExpenseItem() {
+    const title = document.getElementById('expTitle').value.trim();
+    const date = document.getElementById('expDate').value;
+    const total = parseFloat(document.getElementById('expAmount').value);
+    const currency = document.getElementById('expCurrency').value;
+    const method = document.getElementById('expMethod').value;
+    const payer = document.getElementById('expPayer').value;
+
+    if (!title) {
+      showToast('請輸入項目名稱（例如：午餐拉麵）');
+      return;
+    }
+    if (isNaN(total) || total <= 0) {
+      showToast('請輸入有效的總金額');
+      return;
+    }
+
+    // 統一換算成日圓基準以便多幣種混合計算，同時保留原始幣種金額
+    const totalJpy = currency === 'JPY' ? total : hkdToJpy(total);
+    let sharesJpy = {};
+    let sharesOriginal = {};
+
+    if (currentSplitMode === 'equal') {
+      const count = selectedParticipants.length;
+      const baseInt = Math.floor(total / count);
+      const remainder = Math.round(total - baseInt * count);
+
+      selectedParticipants.forEach((p, idx) => {
+        const origVal = idx === 0 ? baseInt + remainder : baseInt;
+        sharesOriginal[p] = origVal;
+        sharesJpy[p] = currency === 'JPY' ? origVal : hkdToJpy(origVal);
+      });
+    } else {
+      let sumOrig = 0;
+      document.querySelectorAll('.custom-split-input').forEach((inp) => {
+        const p = inp.getAttribute('data-custom-person');
+        const val = parseFloat(inp.value) || 0;
+        sumOrig += val;
+        sharesOriginal[p] = val;
+        sharesJpy[p] = currency === 'JPY' ? val : hkdToJpy(val);
+      });
+
+      if (Math.abs(sumOrig - total) > 0.5) {
+        showToast(`各人金額總和 (${sumOrig}) 與總金額 (${total}) 不符`);
+        return;
+      }
+    }
+
+    const newItem = {
+      id: 'exp_' + Date.now(),
+      title,
+      date,
+      totalOriginal: total,
+      currency,
+      totalJpy,
+      method,
+      payer,
+      splitMode: currentSplitMode,
+      sharesOriginal,
+      sharesJpy,
+      settled: false,
+      settledAt: null
+    };
+
+    appState.expenses.unshift(newItem);
+    saveState();
+
+    // 重設輸入框
+    document.getElementById('expTitle').value = '';
+    document.getElementById('expAmount').value = '';
+    recalcSplitPreview();
+    renderExpenseSection();
+    showToast('已加入記帳明細！');
+  }
+
+  function toggleItemSettled(id) {
+    const item = appState.expenses.find((e) => e.id === id);
+    if (!item) return;
+
+    item.settled = !item.settled;
+    item.settledAt = item.settled ? getFormattedNow() : null;
+
+    if (item.settled) {
+      appState.settlementHistory.unshift({
+        time: item.settledAt,
+        summary: `單項結清：【${item.title}】(${item.currency === 'JPY' ? '¥' : 'HK$'}${item.totalOriginal})`
+      });
+    }
+
+    saveState();
+    renderExpenseSection();
+    showToast(item.settled ? '已標記結清，不再計入結算' : '已恢復為未結清');
+  }
+
+  function deleteExpenseItem(id) {
+    appState.expenses = appState.expenses.filter((e) => e.id !== id);
+    saveState();
+    renderExpenseSection();
+    showToast('已刪除該筆帳目');
+  }
+
+  /* ==========================================================================
+     6. 統一結算與相互抵扣算法（忽略已結清項目）
+     ========================================================================== */
+  function calculateNetSettlements() {
+    // 僅計算 settled === false 的項目
+    const activeItems = appState.expenses.filter((e) => !e.settled);
+    const netBalanceJpy = {}; // 正數代表應收回錢，負數代表應付錢給別人
+
+    appState.members.forEach((m) => (netBalanceJpy[m] = 0));
+
+    activeItems.forEach((item) => {
+      if (netBalanceJpy[item.payer] === undefined) netBalanceJpy[item.payer] = 0;
+      netBalanceJpy[item.payer] += item.totalJpy;
+
+      Object.entries(item.sharesJpy).forEach(([person, shareVal]) => {
+        if (netBalanceJpy[person] === undefined) netBalanceJpy[person] = 0;
+        netBalanceJpy[person] -= shareVal;
+      });
+    });
+
+    // 分離債權人（應收）與債務人（應付）進行最小轉帳配對
+    const debtors = [];
+    const creditors = [];
+
+    Object.entries(netBalanceJpy).forEach(([person, bal]) => {
+      if (bal < -1) debtors.push({ person, amount: -bal });
+      else if (bal > 1) creditors.push({ person, amount: bal });
+    });
+
+    debtors.sort((a, b) => b.amount - a.amount);
+    creditors.sort((a, b) => b.amount - a.amount);
+
+    const transactions = [];
+    let i = 0;
+    let j = 0;
+
+    while (i < debtors.length && j < creditors.length) {
+      const payJpy = Math.min(debtors[i].amount, creditors[j].amount);
+      if (payJpy >= 1) {
+        transactions.push({
+          from: debtors[i].person,
+          to: creditors[j].person,
+          jpy: Math.round(payJpy),
+          hkd: jpyToHkd(payJpy).toFixed(1)
+        });
+      }
+      debtors[i].amount -= payJpy;
+      creditors[j].amount -= payJpy;
+
+      if (debtors[i].amount < 1) i++;
+      if (creditors[j].amount < 1) j++;
+    }
+
+    return {
+      activeCount: activeItems.length,
+      transactions
+    };
+  }
+
+  function settleAllRemaining() {
+    const { activeCount, transactions } = calculateNetSettlements();
+    if (activeCount === 0) {
+      showToast('目前沒有待結清的帳目');
+      return;
+    }
+
+    const nowStr = getFormattedNow();
+    const summaryLines =
+      transactions.length > 0
+        ? transactions.map((t) => `${t.from} 付 ${t.to} ¥${t.jpy.toLocaleString()} (HK$${t.hkd})`).join('；')
+        : '雙方金額剛好互相抵銷，無需額外轉帳';
+
+    appState.expenses.forEach((item) => {
+      if (!item.settled) {
+        item.settled = true;
+        item.settledAt = nowStr;
+      }
+    });
+
+    appState.settlementHistory.unshift({
+      time: nowStr,
+      summary: `統一結清 (${activeCount}筆)：${summaryLines}`
+    });
+
+    saveState();
+    renderExpenseSection();
+    showToast('全部帳目已結清並記錄時間！');
+  }
+
+  function renderExpenseSection() {
+    renderParticipantsUI();
+    recalcSplitPreview();
+
+    // 1. 統一結算結果
+    const { activeCount, transactions } = calculateNetSettlements();
+    document.getElementById('unsettledCountBadge').textContent = `${activeCount} 筆待結`;
+
+    const resBox = document.getElementById('settlementResultBox');
+    if (transactions.length === 0) {
+      resBox.innerHTML = `
+        <div class="bg-washi rounded-xl p-3 text-center border border-borderWarm">
+          <p class="text-xs font-bold text-matcha">目前帳目已平衡，無需互相補款 🎉</p>
+        </div>`;
+    } else {
+      resBox.innerHTML = transactions
+        .map(
+          (t) => `
+          <div class="bg-brothLight/70 border border-broth/30 rounded-xl p-3 flex flex-col gap-1">
+            <div class="text-sm font-maru font-bold text-ink">
+              <span class="text-broth underline decoration-2">${t.from}</span> 應該付
+              <span class="text-matcha underline decoration-2">${t.to}</span>
+            </div>
+            <div class="text-base font-maru font-black text-broth">
+              ¥${t.jpy.toLocaleString()} <span class="text-xs font-bold text-ink">（約 HK$${t.hkd}）</span>
+            </div>
+          </div>`
+        )
+        .join('');
+    }
+
+    // 2. 記帳明細列表
+    const listBox = document.getElementById('expenseListContainer');
+    if (appState.expenses.length === 0) {
+      listBox.innerHTML = `
+        <div class="bg-card rounded-2xl p-6 text-center border border-borderWarm">
+          <p class="text-xs text-muted">尚未有任何記帳紀錄，上方新增或點擊「載入範例帳目」體驗互扣功能。</p>
+        </div>`;
+    } else {
+      listBox.innerHTML = appState.expenses
+        .map((item) => {
+          const sym = item.currency === 'JPY' ? '¥' : 'HK$';
+          const dualHint =
+            item.currency === 'JPY'
+              ? `約 HK$${jpyToHkd(item.totalOriginal).toFixed(1)}`
+              : `約 ¥${Math.round(hkdToJpy(item.totalOriginal)).toLocaleString()}`;
+
+          const breakdownStr = Object.entries(item.sharesOriginal)
+            .map(([p, v]) => `${p}: ${sym}${v.toLocaleString()}`)
+            .join(' ｜ ');
+
+          return `
+            <div class="bg-card rounded-2xl p-3.5 border ${
+              item.settled ? 'border-borderWarm opacity-65 bg-washi/60' : 'border-borderWarm shadow-washi'
+            } transition">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5 mb-1">
+                    <span class="text-[10px] font-bold bg-washi border border-borderWarm px-2 py-0.5 rounded text-muted">${item.date}</span>
+                    <span class="text-[10px] font-bold bg-matchaLight text-matcha px-2 py-0.5 rounded">${item.payer} 先付</span>
+                    <span class="text-[10px] text-muted">${item.method}</span>
+                  </div>
+                  <h4 class="font-maru font-bold text-sm text-ink ${item.settled ? 'line-through decoration-broth decoration-2' : ''}">
+                    ${item.title}
+                  </h4>
+                </div>
+
+                <div class="text-right shrink-0">
+                  <div class="font-maru font-bold text-base text-ink ${item.settled ? 'line-through text-muted' : ''}">
+                    ${sym}${item.totalOriginal.toLocaleString()}
+                  </div>
+                  <div class="text-[10px] text-muted">${dualHint}</div>
+                </div>
+              </div>
+
+              <div class="mt-2 pt-2 border-t border-borderWarm/60 flex items-center justify-between gap-2">
+                <div class="text-[11px] text-muted truncate">
+                  <span class="font-medium text-ink">${item.splitMode === 'equal' ? '人均' : '分開付'}：</span>${breakdownStr}
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="toggleItemSettled('${item.id}')"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                      item.settled
+                        ? 'jp-stamp bg-brothLight/40'
+                        : 'bg-washi border-borderWarm text-ink hover:bg-matchaLight hover:text-matcha'
+                    }">
+                    ${item.settled ? '已結清' : '標記已結清'}
+                  </button>
+                  <button type="button" onclick="deleteExpenseItem('${item.id}')" title="刪除"
+                    class="p-1 text-muted hover:text-red-600 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                  </button>
+                </div>
+              </div>
+              ${
+                item.settled && item.settledAt
+                  ? `<div class="text-[10px] text-broth mt-1 text-right">結清時間：${item.settledAt}</div>`
+                  : ''
+              }
+            </div>`;
+        })
+        .join('');
+    }
+
+    // 3. 結清歷史時間紀錄
+    const histBox = document.getElementById('settlementHistoryContainer');
+    if (appState.settlementHistory.length === 0) {
+      histBox.innerHTML = `<p class="text-xs text-muted bg-washi rounded-xl p-3 text-center">尚無結清紀錄，結清後會自動記錄日期與時間。</p>`;
+    } else {
+      histBox.innerHTML = appState.settlementHistory
+        .map(
+          (h) => `
+          <div class="bg-washi rounded-xl p-2.5 border border-borderWarm text-xs">
+            <div class="text-[10px] font-bold text-matcha mb-0.5">🕒 ${h.time}</div>
+            <div class="text-ink leading-snug">${h.summary}</div>
+          </div>`
+        )
+        .join('');
+    }
+  }
+
+  function loadSampleExpenses() {
+    const p1 = appState.members[0] || 'Fung';
+    const p2 = appState.members[1] || '旅伴B';
+
+    const sample1 = {
+      id: 'exp_sample_1',
+      title: 'ほたて日和 帆立貝沾麵午餐',
+      date: '11/12 (五)',
+      totalOriginal: 5000,
+      currency: 'JPY',
+      totalJpy: 5000,
+      method: '現金',
+      payer: p1,
+      splitMode: 'equal',
+      sharesOriginal: { [p1]: 2500, [p2]: 2500 },
+      sharesJpy: { [p1]: 2500, [p2]: 2500 },
+      settled: false,
+      settledAt: null
+    };
+
+    const sample2 = {
+      id: 'exp_sample_2',
+      title: '手打麺祭 かめ囲 晚餐（按餐點）',
+      date: '12/12 (六)',
+      totalOriginal: 6000,
+      currency: 'JPY',
+      totalJpy: 6000,
+      method: '現金',
+      payer: p2,
+      splitMode: 'custom',
+      sharesOriginal: { [p1]: 3600, [p2]: 2400 },
+      sharesJpy: { [p1]: 3600, [p2]: 2400 },
+      settled: false,
+      settledAt: null
+    };
+
+    appState.expenses = [sample2, sample1, ...appState.expenses];
+    saveState();
+    renderExpenseSection();
+    showToast('已載入兩筆範例帳目示範互扣計算');
+  }
+
+  /* ==========================================================================
+     7. 文字與高解析日系收據圖片匯出功能
+     ========================================================================== */
+  function exportStatementText() {
+    const { transactions } = calculateNetSettlements();
+    const nowStr = getFormattedNow();
+
+    let lines = [
+      `🍜 【東京拉麵巡禮 2026.12】最終帳單明細`,
+      `匯出時間：${nowStr}`,
+      `結算匯率：¥100 = HK$${appState.rateJpyToHkd100.toFixed(2)}`,
+      `------------------------------`,
+      `【待結清互扣結果】`
+    ];
+
+    if (transactions.length === 0) {
+      lines.push(`✓ 所有帳目已平衡／結清`);
+    } else {
+      transactions.forEach((t) => {
+        lines.push(`👉 ${t.from} 應該付 ${t.to}：¥${t.jpy.toLocaleString()} (約 HK$${t.hkd})`);
+      });
+    }
+
+    lines.push(`------------------------------`);
+    lines.push(`【記帳項目清單】`);
+    appState.expenses.forEach((e) => {
+      const sym = e.currency === 'JPY' ? '¥' : 'HK$';
+      const status = e.settled ? `[已結清 ${e.settledAt}]` : `[待結]`;
+      lines.push(`${status} ${e.date} ${e.title}｜${e.payer}付 ${sym}${e.totalOriginal.toLocaleString()}`);
+    });
+
+    if (appState.settlementHistory.length > 0) {
+      lines.push(`------------------------------`);
+      lines.push(`【結清歷史紀錄】`);
+      appState.settlementHistory.slice(0, 5).forEach((h) => {
+        lines.push(`• ${h.time}：${h.summary}`);
+      });
+    }
+
+    const fullText = lines.join('\n');
+
+    // 使用安全剪貼簿複製方法
+    const textArea = document.createElement('textarea');
+    textArea.value = fullText;
+    document.body.appendChild(textArea);
+    textArea.select();
+    try {
+      document.execCommand('copy');
+      showToast('已複製完整帳單文字明細！');
+    } catch (err) {
+      showToast('複製失敗，請手動選取');
+    }
+    document.body.removeChild(textArea);
+  }
+
+  function exportStatementImage() {
+    const { transactions } = calculateNetSettlements();
+    const nowStr = getFormattedNow();
+    const items = appState.expenses.slice(0, 12);
+
+    const canvas = document.createElement('canvas');
+    const width = 750;
+    const height = 460 + items.length * 64 + Math.max(1, transactions.length) * 58;
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+
+    // 和紙米白背景
+    ctx.fillStyle = '#FAF7F2';
+    ctx.fillRect(0, 0, width, height);
+
+    // 外框
+    ctx.strokeStyle = '#E8E2D9';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(24, 24, width - 48, height - 48);
+
+    // 頂部標題帶
+    ctx.fillStyle = '#4A6B5D';
+    ctx.fillRect(24, 24, width - 48, 110);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 32px sans-serif';
+    ctx.fillText('東京拉麵巡禮手帳｜最終帳單明細', 56, 78);
+
+    ctx.fillStyle = '#EBF0ED';
+    ctx.font = '20px sans-serif';
+    ctx.fillText(`匯出時間：${nowStr}  |  匯率 ¥100 = HK$${appState.rateJpyToHkd100.toFixed(2)}`, 56, 114);
+
+    let y = 180;
+
+    // 結算結果區塊
+    ctx.fillStyle = '#2C2C2C';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.fillText('【統一結算互扣結果】', 52, y);
+    y += 40;
+
+    if (transactions.length === 0) {
+      ctx.fillStyle = '#4A6B5D';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('✓ 目前所有帳目已結清平衡', 56, y);
+      y += 46;
+    } else {
+      transactions.forEach((t) => {
+        ctx.fillStyle = '#F9ECE7';
+        ctx.fillRect(48, y - 28, width - 96, 46);
+        ctx.fillStyle = '#C85A32';
+        ctx.font = 'bold 23px sans-serif';
+        ctx.fillText(`${t.from} 應該付 ${t.to}：¥${t.jpy.toLocaleString()} (約 HK$${t.hkd})`, 64, y + 3);
+        y += 58;
+      });
+    }
+
+    // 分隔線
+    y += 10;
+    ctx.strokeStyle = '#D5CEC2';
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    ctx.moveTo(48, y);
+    ctx.lineTo(width - 48, y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    y += 42;
+
+    // 明細項目
+    ctx.fillStyle = '#2C2C2C';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.fillText(`【帳目明細（共 ${appState.expenses.length} 筆）】`, 52, y);
+    y += 40;
+
+    items.forEach((item) => {
+      const sym = item.currency === 'JPY' ? '¥' : 'HK$';
+      ctx.fillStyle = item.settled ? '#99948D' : '#2C2C2C';
+      ctx.font = 'bold 20px sans-serif';
+      const prefix = item.settled ? '[已結清] ' : '';
+      ctx.fillText(`${prefix}${item.date} ${item.title}`, 56, y);
+
+      ctx.textAlign = 'right';
+      ctx.fillText(`${item.payer}付 ${sym}${item.totalOriginal.toLocaleString()}`, width - 56, y);
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = '#7A756E';
+      ctx.font = '17px sans-serif';
+      const detail = item.settled && item.settledAt ? `結清時間：${item.settledAt}` : `分攤模式：${item.splitMode === 'equal' ? '人均' : '分開付'}`;
+      ctx.fillText(detail, 56, y + 24);
+      y += 62;
+    });
+
+    const dataUrl = canvas.toDataURL('image/png');
+    document.getElementById('generatedReceiptImg').src = dataUrl;
+    document.getElementById('downloadReceiptLink').href = dataUrl;
+
+    document.getElementById('imagePreviewModal').classList.remove('hidden');
+    document.getElementById('imagePreviewModal').classList.add('flex');
+  }
+
+  function closeImageModal() {
+    document.getElementById('imagePreviewModal').classList.add('hidden');
+    document.getElementById('imagePreviewModal').classList.remove('flex');
+  }
+
+  /* ==========================================================================
+     8. 導航切換與通用工具
+     ========================================================================== */
+  function switchMainTab(tabName) {
+    ['itinerary', 'expense', 'converter'].forEach((t) => {
+      const pane = document.getElementById(`tab-${t}`);
+      const btn = document.getElementById(`nav-${t}`);
+      if (t === tabName) {
+        pane.classList.remove('hidden');
+        btn.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl text-matcha bg-matchaLight/70 font-bold transition';
+      } else {
+        pane.classList.add('hidden');
+        btn.className = 'flex flex-col items-center justify-center py-1.5 rounded-xl text-muted hover:text-ink transition';
+      }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function getFormattedNow() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toastMsg');
+    toast.textContent = msg;
+    toast.classList.remove('opacity-0');
+    toast.classList.add('opacity-100');
+    setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0');
+    }, 2200);
+  }
+
+  // 初始化載入
+  window.addEventListener('DOMContentLoaded', () => {
+    loadState();
+    document.getElementById('headerRateDisplay').textContent = appState.rateJpyToHkd100.toFixed(2);
+    document.getElementById('expenseRateInput').value = appState.rateJpyToHkd100.toFixed(2);
+    document.getElementById('calcRateInput').value = appState.rateJpyToHkd100.toFixed(2);
+    document.getElementById('convInverseRate').textContent = (100 / appState.rateJpyToHkd100).toFixed(2);
+
+    renderItinerary();
+    renderExpenseSection();
+  });
+</script>
+</body>
+</html>
